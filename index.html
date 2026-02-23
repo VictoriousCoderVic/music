@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>The Evolution of Music</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  body { font-family: 'Crimson Pro', serif; }
+  h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+  .gold-shimmer {
+    background: linear-gradient(90deg, #b8860b, #ffd700, #daa520, #ffd700, #b8860b);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 200% center; } }
+  .nav-link {
+    position: relative;
+    padding-bottom: 2px;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: #ffd700;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+  .card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(255,215,0,0.1);
+  }
+  .hero-bg {
+    background: radial-gradient(ellipse at 20% 50%, #1e3a6e 0%, #0a1628 50%, #0d0d1a 100%);
+  }
+  .section-dark { background: #0d1b35; }
+  .section-mid { background: #0f2040; }
+  .ornament { color: #b8860b; font-size: 1.5rem; line-height: 1; }
+  .timeline-line {
+    background: linear-gradient(to bottom, #b8860b, #ffd700, #b8860b);
+  }
+  .stagger-1 { animation-delay: 0.1s; }
+  .stagger-2 { animation-delay: 0.2s; }
+  .stagger-3 { animation-delay: 0.3s; }
+  .stagger-4 { animation-delay: 0.4s; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.8s ease forwards; }
+  .noise-overlay {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.4;
+  }
+  .border-gold { border-color: #b8860b; }
+  .divider {
+    background: linear-gradient(to right, transparent, #b8860b, transparent);
+    height: 1px; width: 100%;
+  }
+</style>
+</head>
+<body class="bg-blue-950 text-gray-200">
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-blue-950/95 backdrop-blur-md border-b border-yellow-800/30">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="text-yellow-400 text-2xl">♪</span>
+      <span class="text-xl font-bold tracking-wide" style="font-family:'Playfair Display',serif;">
+        <span class="text-white">Music</span>
+        <span class="text-yellow-400"> Evolution</span>
+      </span>
+    </div>
+    <div class="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase text-gray-300">
+      <a href="#hero" class="nav-link hover:text-yellow-400 transition-colors">Home</a>
+      <a href="#ancient" class="nav-link hover:text-yellow-400 transition-colors">Ancient</a>
+      <a href="#classical" class="nav-link hover:text-yellow-400 transition-colors">Classical</a>
+      <a href="#modern" class="nav-link hover:text-yellow-400 transition-colors">Modern</a>
+      <a href="#digital" class="nav-link hover:text-yellow-400 transition-colors">Digital</a>
+    </div>
+    <!-- Mobile menu icon -->
+    <button class="md:hidden text-yellow-400 text-2xl">☰</button>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden hero-bg">
+  <div class="noise-overlay"></div>
+  <!-- Decorative circles -->
+  <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full border border-yellow-800/20 opacity-30"></div>
+  <div class="absolute bottom-1/3 right-1/4 w-96 h-96 rounded-full border border-blue-400/10 opacity-20"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full border border-yellow-900/10 opacity-40"></div>
+
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto fade-up">
+    <div class="ornament mb-4 tracking-[1rem]">♩ ♫ ♪ ♬</div>
+    <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 text-white">
+      The <span class="gold-shimmer">Evolution</span><br/>of Music
+    </h1>
+    <p class="text-xl md:text-2xl text-blue-200 font-light italic mb-10 max-w-2xl mx-auto leading-relaxed">
+      From ancient civilizations to the digital streaming era —<br/>a journey through sound, culture, and humanity.
+    </p>
+    <a href="#ancient" class="inline-block bg-yellow-500 hover:bg-yellow-400 text-blue-950 font-bold text-sm tracking-widest uppercase px-10 py-4 transition-all duration-300 hover:shadow-lg hover:shadow-yellow-500/30 hover:-translate-y-1">
+      Explore the Journey ↓
+    </a>
+  </div>
+
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-yellow-500/50 text-sm tracking-widest animate-bounce">scroll</div>
+</section>
+
+<!-- ══════════ ANCIENT MUSIC ══════════ -->
+<section id="ancient" class="section-dark py-24 px-6 relative">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-yellow-500 text-sm tracking-[0.4rem] uppercase mb-3">Origins of Sound</p>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Ancient Music</h2>
+      <div class="divider max-w-xs mx-auto mb-4"></div>
+      <p class="text-blue-300 text-lg max-w-xl mx-auto">Long before notation or recording, music lived in the hearts of civilizations — in ceremony, war, worship, and celebration.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Egypt -->
+      <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 rounded-bl-full"></div>
+        <div class="text-yellow-500 text-4xl mb-4">𓂀</div>
+        <h3 class="text-2xl font-bold text-yellow-400 mb-3">Ancient Egypt</h3>
+        <div class="w-12 h-px bg-yellow-600 mb-4"></div>
+        <p class="text-blue-200 text-lg leading-relaxed mb-4">Music in ancient Egypt was deeply intertwined with religion and the afterlife. Priests sang hymns, and musicians performed at royal banquets and sacred rituals to honor gods like Hathor, the goddess of music.</p>
+        <div class="mt-4 pt-4 border-t border-blue-800">
+          <p class="text-yellow-600 text-sm tracking-wider uppercase mb-2">Key Instruments</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Harp</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Lute</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Flute</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Drums</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greece -->
+      <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 rounded-bl-full"></div>
+        <div class="text-yellow-500 text-4xl mb-4">⚡</div>
+        <h3 class="text-2xl font-bold text-yellow-400 mb-3">Ancient Greece</h3>
+        <div class="w-12 h-px bg-yellow-600 mb-4"></div>
+        <p class="text-blue-200 text-lg leading-relaxed mb-4">The Greeks believed music was a gift from Apollo and the Muses. It played a central role in theater, philosophy, and education. Plato argued music could shape the moral character of citizens and society.</p>
+        <div class="mt-4 pt-4 border-t border-blue-800">
+          <p class="text-yellow-600 text-sm tracking-wider uppercase mb-2">Key Instruments</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Lyre</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Aulos</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Kithara</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Tympanum</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mesopotamia -->
+      <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-yellow-500/5 rounded-bl-full"></div>
+        <div class="text-yellow-500 text-4xl mb-4">🌙</div>
+        <h3 class="text-2xl font-bold text-yellow-400 mb-3">Mesopotamia</h3>
+        <div class="w-12 h-px bg-yellow-600 mb-4"></div>
+        <p class="text-blue-200 text-lg leading-relaxed mb-4">Considered the cradle of civilization, Mesopotamia produced the world's oldest known musical instruments and even musical notation. The Sumerians wrote hymns to their gods in cuneiform, and court musicians were among the most respected figures in society.</p>
+        <div class="mt-4 pt-4 border-t border-blue-800">
+          <p class="text-yellow-600 text-sm tracking-wider uppercase mb-2">Key Instruments</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Bull Lyre</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Reed Pipe</span>
+            <span class="text-xs bg-blue-950 text-yellow-300 px-3 py-1 border border-yellow-800/40">Drums</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CLASSICAL ERA ══════════ -->
+<section id="classical" class="section-mid py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-yellow-500 text-sm tracking-[0.4rem] uppercase mb-3">The Grand Masters</p>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Classical Era</h2>
+      <div class="divider max-w-xs mx-auto mb-4"></div>
+      <p class="text-blue-300 text-lg max-w-xl mx-auto">The 17th–19th centuries gave rise to unparalleled musical genius — composers whose works still echo through concert halls centuries later.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Mozart -->
+      <div class="card-hover bg-gradient-to-b from-blue-900/60 to-blue-950/80 border border-yellow-700/40 overflow-hidden">
+        <div class="bg-gradient-to-br from-blue-800 to-blue-950 h-48 flex items-center justify-center relative">
+          <span class="text-8xl opacity-20 select-none absolute">♪</span>
+          <div class="text-center z-10">
+            <div class="w-20 h-20 rounded-full bg-yellow-500/20 border-2 border-yellow-500/50 flex items-center justify-center mx-auto mb-2">
+              <span class="text-3xl text-yellow-400">W</span>
+            </div>
+            <p class="text-yellow-400 text-xs tracking-widest uppercase">1756 – 1791</p>
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 class="text-2xl font-bold text-yellow-400 mb-2">Wolfgang Amadeus Mozart</h3>
+          <div class="w-10 h-px bg-yellow-600 mb-4"></div>
+          <p class="text-blue-200 leading-relaxed">A child prodigy and perhaps the most prolific genius in musical history. Mozart composed over 800 works — symphonies, operas, chamber music — with breathtaking speed and natural grace. His opera <em>Don Giovanni</em> and Symphony No. 40 remain timeless masterpieces.</p>
+          <div class="mt-5 text-xs text-yellow-600 tracking-wider uppercase">Symphony · Opera · Chamber Music</div>
+        </div>
+      </div>
+
+      <!-- Beethoven -->
+      <div class="card-hover bg-gradient-to-b from-blue-900/60 to-blue-950/80 border border-yellow-700/40 overflow-hidden">
+        <div class="bg-gradient-to-br from-blue-800 to-blue-950 h-48 flex items-center justify-center relative">
+          <span class="text-8xl opacity-20 select-none absolute">♫</span>
+          <div class="text-center z-10">
+            <div class="w-20 h-20 rounded-full bg-yellow-500/20 border-2 border-yellow-500/50 flex items-center justify-center mx-auto mb-2">
+              <span class="text-3xl text-yellow-400">B</span>
+            </div>
+            <p class="text-yellow-400 text-xs tracking-widest uppercase">1770 – 1827</p>
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 class="text-2xl font-bold text-yellow-400 mb-2">Ludwig van Beethoven</h3>
+          <div class="w-10 h-px bg-yellow-600 mb-4"></div>
+          <p class="text-blue-200 leading-relaxed">Beethoven bridged the Classical and Romantic eras. Remarkably, he composed his monumental Ninth Symphony — concluding with the triumphant "Ode to Joy" — after becoming completely deaf. His five piano concertos and string quartets redefined what music could express.</p>
+          <div class="mt-5 text-xs text-yellow-600 tracking-wider uppercase">Symphonies · Piano Sonatas · String Quartets</div>
+        </div>
+      </div>
+
+      <!-- Bach -->
+      <div class="card-hover bg-gradient-to-b from-blue-900/60 to-blue-950/80 border border-yellow-700/40 overflow-hidden">
+        <div class="bg-gradient-to-br from-blue-800 to-blue-950 h-48 flex items-center justify-center relative">
+          <span class="text-8xl opacity-20 select-none absolute">♬</span>
+          <div class="text-center z-10">
+            <div class="w-20 h-20 rounded-full bg-yellow-500/20 border-2 border-yellow-500/50 flex items-center justify-center mx-auto mb-2">
+              <span class="text-3xl text-yellow-400">J</span>
+            </div>
+            <p class="text-yellow-400 text-xs tracking-widest uppercase">1685 – 1750</p>
+          </div>
+        </div>
+        <div class="p-7">
+          <h3 class="text-2xl font-bold text-yellow-400 mb-2">Johann Sebastian Bach</h3>
+          <div class="w-10 h-px bg-yellow-600 mb-4"></div>
+          <p class="text-blue-200 leading-relaxed">Bach was the supreme master of counterpoint and harmonic complexity. His <em>Well-Tempered Clavier</em> and <em>Brandenburg Concertos</em> are considered the foundation of Western music theory. Deeply devout, he wrote "S.D.G." — <em>Soli Deo Gloria</em> — on all his compositions.</p>
+          <div class="mt-5 text-xs text-yellow-600 tracking-wider uppercase">Fugues · Cantatas · Concertos</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MODERN MUSIC ══════════ -->
+<section id="modern" class="section-dark py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-yellow-500 text-sm tracking-[0.4rem] uppercase mb-3">The 20th Century Revolution</p>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Modern Music</h2>
+      <div class="divider max-w-xs mx-auto mb-4"></div>
+      <p class="text-blue-300 text-lg max-w-xl mx-auto">The 20th century shattered all musical conventions — birthing Jazz, Rock, Hip-Hop, and Pop, and producing icons who changed the world.</p>
+    </div>
+
+    <!-- Timeline-style genres -->
+    <div class="relative">
+      <!-- Vertical line -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px timeline-line"></div>
+
+      <!-- Jazz -->
+      <div class="md:grid md:grid-cols-2 gap-12 mb-16 items-center">
+        <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 mb-8 md:mb-0 md:mr-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-blue-950 font-black text-sm shrink-0">1</div>
+            <h3 class="text-2xl font-bold text-yellow-400">Jazz</h3>
+          </div>
+          <p class="text-blue-200 leading-relaxed">Born in the African-American communities of New Orleans in the early 20th century, Jazz blended African rhythms, blues, and European harmonies into something entirely new. Improvisation became its soul — no two performances were ever identical. Legends like Louis Armstrong, Miles Davis, and John Coltrane defined its evolution from Dixieland to Bebop to Cool Jazz.</p>
+          <p class="mt-3 text-yellow-600 text-sm italic">"Music is life itself." — Louis Armstrong</p>
+        </div>
+        <div class="hidden md:flex items-center justify-center">
+          <div class="w-32 h-32 rounded-full border-2 border-yellow-600/40 bg-yellow-500/10 flex items-center justify-center">
+            <span class="text-5xl">🎷</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rock -->
+      <div class="md:grid md:grid-cols-2 gap-12 mb-16 items-center">
+        <div class="hidden md:flex items-center justify-center">
+          <div class="w-32 h-32 rounded-full border-2 border-yellow-600/40 bg-yellow-500/10 flex items-center justify-center">
+            <span class="text-5xl">🎸</span>
+          </div>
+        </div>
+        <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 md:ml-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-blue-950 font-black text-sm shrink-0">2</div>
+            <h3 class="text-2xl font-bold text-yellow-400">Rock & Roll</h3>
+          </div>
+          <p class="text-blue-200 leading-relaxed">Rock emerged in the 1950s, electrifying a generation. <strong class="text-white">Elvis Presley</strong> — the "King of Rock and Roll" — fused rhythm and blues with country swagger. Then came <strong class="text-white">The Beatles</strong>, who transformed rock into an art form of global cultural significance. Their 1960s innovations still echo through every guitar chord today.</p>
+          <p class="mt-3 text-yellow-600 text-sm italic">"Rock and Roll is here to stay." — Neil Young</p>
+        </div>
+      </div>
+
+      <!-- Hip-Hop -->
+      <div class="md:grid md:grid-cols-2 gap-12 mb-16 items-center">
+        <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 mb-8 md:mb-0 md:mr-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-blue-950 font-black text-sm shrink-0">3</div>
+            <h3 class="text-2xl font-bold text-yellow-400">Hip-Hop</h3>
+          </div>
+          <p class="text-blue-200 leading-relaxed">Born in the South Bronx in the 1970s, Hip-Hop became one of the most influential cultural movements in history — not just music, but fashion, language, art, and social commentary. From DJ Kool Herc to Tupac, Biggie, Jay-Z, and Kendrick Lamar, Hip-Hop gave voice to communities long ignored by mainstream culture.</p>
+          <p class="mt-3 text-yellow-600 text-sm italic">"Rap is poetry over music." — KRS-One</p>
+        </div>
+        <div class="hidden md:flex items-center justify-center">
+          <div class="w-32 h-32 rounded-full border-2 border-yellow-600/40 bg-yellow-500/10 flex items-center justify-center">
+            <span class="text-5xl">🎤</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pop -->
+      <div class="md:grid md:grid-cols-2 gap-12 items-center">
+        <div class="hidden md:flex items-center justify-center">
+          <div class="w-32 h-32 rounded-full border-2 border-yellow-600/40 bg-yellow-500/10 flex items-center justify-center">
+            <span class="text-5xl">🌟</span>
+          </div>
+        </div>
+        <div class="card-hover bg-blue-900/40 border border-yellow-800/30 p-8 md:ml-8">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-blue-950 font-black text-sm shrink-0">4</div>
+            <h3 class="text-2xl font-bold text-yellow-400">Pop</h3>
+          </div>
+          <p class="text-blue-200 leading-relaxed">Pop music became the universal language of the late 20th century. <strong class="text-white">Michael Jackson</strong> — the "King of Pop" — fused R&B, funk, and dance into a global phenomenon. With moonwalks and groundbreaking music videos, he transformed music into multimedia spectacle, setting the blueprint for every pop artist that followed.</p>
+          <p class="mt-3 text-yellow-600 text-sm italic">"In my world, all music is connected." — Michael Jackson</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DIGITAL ERA ══════════ -->
+<section id="digital" class="section-mid py-24 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-16">
+      <p class="text-yellow-500 text-sm tracking-[0.4rem] uppercase mb-3">Now & Beyond</p>
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">The Digital Era</h2>
+      <div class="divider max-w-xs mx-auto mb-4"></div>
+      <p class="text-blue-300 text-lg max-w-xl mx-auto">The internet shattered every barrier between artists and audiences — transforming how music is created, shared, and experienced worldwide.</p>
+    </div>
+
+    <div class="md:grid md:grid-cols-2 gap-16 items-start">
+
+      <!-- Text Content -->
+      <div class="space-y-8">
+        <div class="border-l-2 border-yellow-600 pl-6">
+          <h3 class="text-xl font-bold text-yellow-400 mb-2">🎵 Streaming Platforms</h3>
+          <p class="text-blue-200 leading-relaxed">Platforms like <strong class="text-yellow-300">Spotify</strong>, <strong class="text-yellow-300">Apple Music</strong>, and <strong class="text-yellow-300">YouTube</strong> have fundamentally changed how we consume music. With over 100 million tracks available at your fingertips, listeners enjoy instant access to virtually all recorded music in human history — for a monthly subscription or even for free.</p>
+        </div>
+
+        <div class="border-l-2 border-yellow-600 pl-6">
+          <h3 class="text-xl font-bold text-yellow-400 mb-2">🤖 AI-Generated Music</h3>
+          <p class="text-blue-200 leading-relaxed">Artificial intelligence now composes, produces, and even performs music. Tools like Suno, Udio, and OpenAI's MuseNet can generate full compositions in seconds. This raises profound questions: Can machines be creative? What is the future of human artistry? AI is both the most exciting and most controversial force in modern music.</p>
+        </div>
+
+        <div class="border-l-2 border-yellow-600 pl-6">
+          <h3 class="text-xl font-bold text-yellow-400 mb-2">🌍 Global Distribution</h3>
+          <p class="text-blue-200 leading-relaxed">A bedroom producer in Nairobi, Lagos, or Seoul can now release a track and reach 500 million listeners overnight. The result is an explosion of K-Pop, Afrobeats, Latin trap, and countless regional genres entering the global mainstream simultaneously — the most diverse and democratic music ecosystem in history.</p>
+        </div>
+      </div>
+
+      <!-- Stats / Illustration Panel -->
+      <div class="space-y-6">
+        <div class="bg-blue-900/50 border border-yellow-800/30 p-8">
+          <h4 class="text-lg font-bold text-yellow-400 mb-6 tracking-wide">The Numbers Today</h4>
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-white flex items-center gap-2"><span class="text-green-400">▶</span> Spotify</span>
+                <span class="text-yellow-400 font-bold">600M+ users</span>
+              </div>
+              <div class="h-2 bg-blue-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-yellow-600 to-yellow-400 rounded-full" style="width:85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-white flex items-center gap-2"><span class="text-red-400">▶</span> YouTube Music</span>
+                <span class="text-yellow-400 font-bold">100M+ subscribers</span>
+              </div>
+              <div class="h-2 bg-blue-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-yellow-600 to-yellow-400 rounded-full" style="width:65%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-2">
+                <span class="text-white flex items-center gap-2"><span class="text-gray-400">▶</span> Apple Music</span>
+                <span class="text-yellow-400 font-bold">88M+ subscribers</span>
+              </div>
+              <div class="h-2 bg-blue-950 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-yellow-600 to-yellow-400 rounded-full" style="width:55%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-blue-900/40 border border-yellow-800/30 p-5 text-center">
+            <div class="text-3xl font-black text-yellow-400 mb-1">100M+</div>
+            <div class="text-blue-300 text-sm">Songs on Spotify</div>
+          </div>
+          <div class="bg-blue-900/40 border border-yellow-800/30 p-5 text-center">
+            <div class="text-3xl font-black text-yellow-400 mb-1">60K+</div>
+            <div class="text-blue-300 text-sm">New tracks daily</div>
+          </div>
+          <div class="bg-blue-900/40 border border-yellow-800/30 p-5 text-center">
+            <div class="text-3xl font-black text-yellow-400 mb-1">$28B</div>
+            <div class="text-blue-300 text-sm">Global revenues</div>
+          </div>
+          <div class="bg-blue-900/40 border border-yellow-800/30 p-5 text-center">
+            <div class="text-3xl font-black text-yellow-400 mb-1">190+</div>
+            <div class="text-blue-300 text-sm">Countries reached</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="bg-blue-950 border-t border-yellow-800/30 py-12 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-8">
+      <div class="text-yellow-400 text-3xl mb-3">♩ ♫ ♪ ♬</div>
+      <h3 class="text-2xl font-bold text-white mb-2" style="font-family:'Playfair Display',serif;">Music <span class="text-yellow-400">Evolution</span></h3>
+      <p class="text-blue-400 text-sm max-w-md mx-auto">An educational journey through humanity's oldest and most universal art form — from the first drum beat to the latest algorithm.</p>
+    </div>
+
+    <div class="divider mb-8"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex gap-6 text-sm text-blue-400">
+        <a href="#ancient" class="hover:text-yellow-400 transition-colors">Ancient</a>
+        <a href="#classical" class="hover:text-yellow-400 transition-colors">Classical</a>
+        <a href="#modern" class="hover:text-yellow-400 transition-colors">Modern</a>
+        <a href="#digital" class="hover:text-yellow-400 transition-colors">Digital</a>
+      </div>
+
+      <!-- Social icons -->
+      <div class="flex gap-4">
+        <div class="w-9 h-9 rounded-full border border-yellow-700/40 flex items-center justify-center text-yellow-500 hover:bg-yellow-500 hover:text-blue-950 transition-all cursor-pointer text-sm">𝕏</div>
+        <div class="w-9 h-9 rounded-full border border-yellow-700/40 flex items-center justify-center text-yellow-500 hover:bg-yellow-500 hover:text-blue-950 transition-all cursor-pointer text-sm">f</div>
+        <div class="w-9 h-9 rounded-full border border-yellow-700/40 flex items-center justify-center text-yellow-500 hover:bg-yellow-500 hover:text-blue-950 transition-all cursor-pointer text-sm">in</div>
+        <div class="w-9 h-9 rounded-full border border-yellow-700/40 flex items-center justify-center text-yellow-500 hover:bg-yellow-500 hover:text-blue-950 transition-all cursor-pointer text-sm">▶</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <p class="text-blue-600 text-xs tracking-widest">&copy; 2025 Music Evolution · An Educational Reference · All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
